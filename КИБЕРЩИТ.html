@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КиберЩит — план действий при кибератаках</title>
+<style>
+:root{--ink:#1e293b;--blue:#2563eb;--red:#dc2626;--green:#16a34a;--amber:#d97706;--bg:#f1f5f9;--card:#ffffff;--muted:#64748b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header.hero{background:linear-gradient(120deg,#1e3a8a,#2563eb);color:#fff;border-radius:14px;padding:26px 22px;margin-bottom:18px}
+header.hero h1{margin:0 0 6px;font-size:1.7em}
+header.hero p{margin:0;opacity:.9}
+.progress-wrap{background:#fff;border-radius:10px;padding:10px 14px;margin:16px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.progress-top{display:flex;justify-content:space-between;font-size:.9em;color:var(--muted)}
+.bar{height:12px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin-top:6px}
+#barFill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#16a34a);border-radius:8px;transition:width .3s}
+.card{background:var(--card);border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 5px rgba(0,0,0,.07)}
+.card h2{margin:0 0 12px;font-size:1.25em;border-bottom:2px solid #e2e8f0;padding-bottom:8px}
+.card h3{margin:14px 0 6px;font-size:1em;color:var(--blue)}
+.cols{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+ul{margin:0;padding-left:20px}
+li{margin:7px 0}
+ul.signs li{list-style:⚠️;padding-left:2px}
+ul.todo label{cursor:pointer;display:block}
+ul.todo input{transform:scale(1.25);margin-right:8px;accent-color:var(--green)}
+ul.todo input:checked+*{}
+label.done{color:var(--muted);text-decoration:line-through}
+ul.dont li{color:#991b1b}
+ul.dont{padding-left:22px}
+figure{margin:18px 0;text-align:center}
+figure svg{max-width:100%;height:auto;background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+figcaption{font-size:.85em;color:var(--muted);margin-top:6px}
+.contacts input{width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:1em;margin:4px 0 10px}
+.contacts input:focus{outline:2px solid var(--blue)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+button{border:0;border-radius:9px;padding:11px 18px;font-size:.95em;cursor:pointer;font-weight:600}
+#btnPrint{background:var(--blue);color:#fff}
+#btnReset{background:#e2e8f0;color:var(--ink)}
+button:hover{filter:brightness(1.06)}
+footer{text-align:center;color:var(--muted);font-size:.85em;padding:20px 0}
+@media print{
+  body{background:#fff}
+  .tools,.no-print{display:none!important}
+  .card,header.hero,figure svg{box-shadow:none;border:1px solid #cbd5e1}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>🛡️ КиберЩит</h1>
+<p>Кризисный план действий при кибератаках. Открывается без интернета, работает на любом компьютере.</p>
+</header>
+
+<div class="progress-wrap no-print">
+<div class="progress-top"><span>Прогресс по чек-листам</span><span id="pct">0%</span></div>
+<div class="bar"><div id="barFill"></div></div>
+</div>
+
+<div class="tools no-print">
+<button id="btnPrint" onclick="window.print()">🖨️ Печать / сохранить в PDF</button>
+<button id="btnReset" onclick="resetAll()">↩️ Сбросить отметки</button>
+</div>
+
+<article class="card">
+<h2>Как пользоваться планом</h2>
+<p>Страница офлайн: сохраните файл на компьютер и телефон. Отмечай выполненные шаги галочками —
+прогресс и контакты сохраняются прямо в браузере. В реальном инциденте действуй сверху вниз:
+сначала <b>изолируй</b> (шаг 3 цикла), потом всё остальное. Печатная версия — кнопкой «Печать».</p>
+</article>
+
+<article class="card">
+<h2>Схема 1. Цикл реагирования</h2>
+<figure><svg viewBox="0 0 660 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Цикл реагирования">
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/></marker></defs>
+<rect x="10" y="30" width="180" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="100" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">1. ОБНАРУЖИТЬ</text>
+<text x="100" y="78" text-anchor="middle" font-size="11" fill="#64748b">заметил признаки сбоя</text>
+<rect x="240" y="30" width="180" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="330" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">2. ЗАФИКСИРОВАТЬ</text>
+<text x="330" y="78" text-anchor="middle" font-size="11" fill="#64748b">скриншот, время</text>
+<rect x="470" y="30" width="180" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="560" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">3. ИЗОЛИРОВАТЬ</text>
+<text x="560" y="78" text-anchor="middle" font-size="11" fill="#64748b">отключить от сети</text>
+<rect x="470" y="220" width="180" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="560" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">4. ОПОВЕСТИТЬ</text>
+<text x="560" y="268" text-anchor="middle" font-size="11" fill="#64748b">банк, ИТ, близкие</text>
+<rect x="240" y="220" width="180" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="330" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">5. УСТРАНИТЬ</text>
+<text x="330" y="268" text-anchor="middle" font-size="11" fill="#64748b">пароли, антивирус</text>
+<rect x="10" y="220" width="180" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="100" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">6. РАЗБОР</text>
+<text x="100" y="268" text-anchor="middle" font-size="11" fill="#64748b">выводы, профилактика</text>
+<line x1="190" y1="68" x2="236" y2="68" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="420" y1="68" x2="466" y2="68" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="560" y1="106" x2="560" y2="216" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="466" y1="258" x2="424" y2="258" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="236" y1="258" x2="194" y2="258" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M 60 216 C 60 160, 20 160, 20 68" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="330" y="18" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">ЦИКЛ РЕАГИРОВАНИЯ НА ИНЦИДЕНТ</text>
+<text x="330" y="330" text-anchor="middle" font-size="12" fill="#64748b">после шага 6 — снова шаг 1: улучшай защиту по итогам разбора</text>
+</svg><figcaption>Шесть этапов от обнаружения до разбора. Если инцидент повторился — цикл начинается заново.</figcaption></figure>
+</article>
+
+<article class="card">
+<h2>Схема 2. Быстрый алгоритм «фишинг: да / нет»</h2>
+<figure><svg viewBox="0 0 560 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Алгоритм фишинг да/нет">
+<defs><marker id="ah2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1e293b"/></marker></defs>
+<text x="280" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e293b">АЛГОРИТМ «ФИШИНГ: ДА / НЕТ»</text>
+<rect x="170" y="44" width="220" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="280" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Пришло сообщение</text>
+<text x="280" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">со ссылкой или просьбой</text>
+<line x1="280" y1="102" x2="280" y2="130" stroke="#1e293b" stroke-width="2" marker-end="url(#ah2)"/>
+<polygon points="280,186 440,148 280,110 120,148" fill="#fef9c3" stroke="#d97706" stroke-width="2"/>
+<text x="280" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Просит срочно: код из СМС,</text>
+<text x="280" y="157" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">перевод, пароль,</text>
+<text x="280" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">установку программы?</text>
+<line x1="280" y1="186" x2="280" y2="216" stroke="#1e293b" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="292" y="208" font-size="13" font-weight="bold" fill="#64748b">ДА</text>
+<rect x="150" y="218" width="260" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="280" y="244" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b">ПРОВЕРЬ: адрес отправителя,</text>
+<text x="280" y="262" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b">ссылку — наведи курсор,</text>
+<text x="280" y="280" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b">не нажимая</text>
+<line x1="280" y1="292" x2="280" y2="322" stroke="#1e293b" stroke-width="2" marker-end="url(#ah2)"/>
+<polygon points="280,392 460,344 280,296 100,344" fill="#fef9c3" stroke="#d97706" stroke-width="2"/>
+<text x="280" y="336" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Есть признаки обмана:</text>
+<text x="280" y="354" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">спешка, ошибки, странный</text>
+<text x="280" y="372" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">адрес, угрозы?</text>
+<line x1="100" y1="344" x2="60" y2="344" stroke="#1e293b" stroke-width="2"/>
+<line x1="60" y1="344" x2="60" y2="440" stroke="#1e293b" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="72" y="400" font-size="13" font-weight="bold" fill="#dc2626">ДА</text>
+<rect x="16" y="442" width="230" height="160" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+<text x="131" y="468" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">СТОП!</text>
+<text x="131" y="490" text-anchor="middle" font-size="12" fill="#1e293b">не нажимай,</text>
+<text x="131" y="508" text-anchor="middle" font-size="12" fill="#1e293b">ничего не сообщай</text>
+<text x="131" y="530" text-anchor="middle" font-size="12" fill="#1e293b">удали письмо,</text>
+<text x="131" y="548" text-anchor="middle" font-size="12" fill="#1e293b">сообщи в поддержку</text>
+<text x="131" y="566" text-anchor="middle" font-size="12" fill="#1e293b">или ИТ-службе</text>
+<line x1="460" y1="344" x2="500" y2="344" stroke="#1e293b" stroke-width="2"/>
+<line x1="500" y1="344" x2="500" y2="440" stroke="#1e293b" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="470" y="400" font-size="13" font-weight="bold" fill="#16a34a">НЕТ</text>
+<rect x="314" y="442" width="230" height="120" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+<text x="429" y="468" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">Можно открыть, но осторожно</text>
+<text x="429" y="490" text-anchor="middle" font-size="12" fill="#1e293b">сомнения — спроси</text>
+<text x="429" y="508" text-anchor="middle" font-size="12" fill="#1e293b">у источника другим</text>
+<text x="429" y="526" text-anchor="middle" font-size="12" fill="#1e293b">каналом (звонок по номеру</text>
+<text x="429" y="544" text-anchor="middle" font-size="12" fill="#1e293b">с официального сайта)</text>
+<text x="280" y="626" text-anchor="middle" font-size="11.5" fill="#64748b">Признаки фишинга: спешка и угрозы, ошибки в тексте, странный адрес (bank-oeshenl.ru),</text>
+<text x="280" y="644" text-anchor="middle" font-size="11.5" fill="#64748b">просьба кода из СМС, предложение установить программу по ссылке</text>
+</svg><figcaption>Самая частая атака — обман через сообщение. Алгоритм для одного сообщения.</figcaption></figure>
+</article>
+
+<article class="card">
+<h2>Схема 3. Оцени серьёзность инцидента</h2>
+<figure><svg viewBox="0 0 620 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Матрица серьёзности">
+<text x="310" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">МАТРИЦА СЕРЬЁЗНОСТИ ИНЦИДЕНТА</text>
+<text x="460" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">УРОН ОТ ИНЦИДЕНТА</text>
+<text x="250.0" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">невысокий</text><rect x="180" y="60" width="140" height="70" fill="#bbf7d0" stroke="#fff" stroke-width="2"/><text x="250.0" y="99.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Наблюдать</text><text x="390.0" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">заметный</text><rect x="320" y="60" width="140" height="70" fill="#fef08a" stroke="#fff" stroke-width="2"/><text x="390.0" y="99.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Реагировать</text><text x="530.0" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">большой</text><rect x="460" y="60" width="140" height="70" fill="#fecaca" stroke="#fff" stroke-width="2"/><text x="530.0" y="99.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Реагировать быстро</text><rect x="180" y="130" width="140" height="70" fill="#fef08a" stroke="#fff" stroke-width="2"/><text x="250.0" y="169.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Реагировать</text><rect x="320" y="130" width="140" height="70" fill="#fca5a5" stroke="#fff" stroke-width="2"/><text x="390.0" y="169.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Реагировать быстро</text><rect x="460" y="130" width="140" height="70" fill="#fca5a5" stroke="#fff" stroke-width="2"/><text x="530.0" y="169.0" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">КРИТИЧЕСКИЙ</text><rect x="180" y="200" width="140" height="70" fill="#fecaca" stroke="#fff" stroke-width="2"/><text x="250.0" y="239.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Реагировать быстро</text><rect x="320" y="200" width="140" height="70" fill="#fca5a5" stroke="#fff" stroke-width="2"/><text x="390.0" y="239.0" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">КРИТИЧЕСКИЙ</text><rect x="460" y="200" width="140" height="70" fill="#ef4444" stroke="#fff" stroke-width="2"/><text x="530.0" y="239.0" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">КРИТИЧЕСКИЙ</text><text x="170" y="99.0" text-anchor="end" font-size="12" font-weight="bold" fill="#64748b">малое</text><text x="170" y="169.0" text-anchor="end" font-size="12" font-weight="bold" fill="#64748b">среднее</text><text x="170" y="239.0" text-anchor="end" font-size="12" font-weight="bold" fill="#64748b">широкое</text>
+<text x="18" y="190" font-size="12" font-weight="bold" fill="#1e293b" transform="rotate(-90 18 190)">СКОЛЬКО ЗАТРОНУТО</text>
+<text x="310" y="308" text-anchor="middle" font-size="11" fill="#64748b">Урон: деньги или данные. Затронуто: только я / семья / группа людей</text>
+</svg><figcaption>Определи, насколько срочно реагировать, до того как начнёшь действия.</figcaption></figure>
+</article>
+
+<article class="card contacts">
+<h2>Мои контакты для экстренных случаев</h2>
+<p class="no-print">Заполни один раз — сохранится в браузере и подскажет в стрессе.</p>
+<label>Банк (телефон с обратной стороны карты):</label>
+<input data-c="bank" placeholder="напр. 900 — Сбербанк">
+<label>Оператор связи / интернет-провайдер:</label>
+<input data-c="isp" placeholder="напр. 0890 — МТС">
+<label>ИТ-служба / близкий человек, которому доверяю:</label>
+<input data-c="it" placeholder="имя и телефон">
+</article>
+
+<h2 style="margin-top:26px">Шесть сценариев атак — чек-листы</h2>
+<article class="card" id="s1">
+<h2>✉️ Фишинговое письмо или подозрительное сообщение</h2>
+<div class="cols">
+  <div><h3>Признаки</h3><ul class="signs"><li>Письмо «из банка», «от деканата» или «от поддержки» с просьбой срочно что-то сделать</li><li>Ссылка ведёт не на официальный сайт (наведи курсор — посмотри адрес, не нажимая)</li><li>В тексте спешка, угрозы («аккаунт заблокируют через час»), ошибки в словах</li><li>Просят код из СМС, пароль или установку программы</li></ul></div>
+  <div><h3>Что делать — по шагам</h3><ul class="todo"><li><label><input type="checkbox" data-k="s10"> Не нажимать на ссылки и вложения. Сделать скриншот сообщения</label></li><li><label><input type="checkbox" data-k="s11"> Проверить адрес отправителя: домен должен совпадать с официальным (sberbank.ru, а не sberbank-bip.ru)</label></li><li><label><input type="checkbox" data-k="s12"> Спросить у отправителя другим каналом (позвонить по номеру с официального сайта)</label></li><li><label><input type="checkbox" data-k="s13"> Сообщить о фишинге: в поддержку сервиса или ИТ-службе</label></li><li><label><input type="checkbox" data-k="s14"> Удалить письмо и очистить корзину</label></li></ul></div>
+</div>
+<h3>Чего НЕ делать</h3>
+<ul class="dont"><li>Не вводить пароли и коды из СМС по ссылкам из письма</li><li>Не перезванивать по номерам из самого письма</li><li>Не пересылать сообщение друзьям «для лайка» без предупреждения</li></ul>
+</article><article class="card" id="s2">
+<h2>🔒 Шифровальщик (файлы заблокированы, требуют выкуп)</h2>
+<div class="cols">
+  <div><h3>Признаки</h3><ul class="signs"><li>Файлы переименовались или не открываются, вместо них — файл с инструкцией об оплате</li><li>На весь экран окно с требованием денег (биткоин, карта)</li><li>Компьютер тормозит, антивирус отключился сам</li></ul></div>
+  <div><h3>Что делать — по шагам</h3><ul class="todo"><li><label><input type="checkbox" data-k="s20"> Сразу отключить устройство от интернета и Wi-Fi (вынуть кабель, выключить Wi-Fi)</label></li><li><label><input type="checkbox" data-k="s21"> Сделать фото экрана и записать время — пригодится для разбора</label></li><li><label><input type="checkbox" data-k="s22"> Сообщить в ИТ-службу или взрослому, которому доверяешь</label></li><li><label><input type="checkbox" data-k="s23"> Проверить резервные копии на другом носителе (внешний диск, облако)</label></li><li><label><input type="checkbox" data-k="s24"> Сообщить о вымогательстве: в поддержку вендора антивируса (у многих есть бесплатные дешифраторы) и на сайт МВД</label></li></ul></div>
+</div>
+<h3>Чего НЕ делать</h3>
+<ul class="dont"><li>Ни в коем случае не платить выкуп — это не гарантирует расшифровку</li><li>Не перезагружать и не «лечить» систему до консультации — можно потерять данные</li><li>Не удалять зашифрованные файлы и записку вымогателя до разбора</li></ul>
+</article><article class="card" id="s3">
+<h2>🔑 Взлом аккаунта (пароль утёк, чужие входы)</h2>
+<div class="cols">
+  <div><h3>Признаки</h3><ul class="signs"><li>Письмо «вы вошли с нового устройства», а это не ты</li><li>Из аккаунта уходят сообщения, которые ты не писал</li><li>Пароль перестал подходить, восстановление — на чужую почту</li></ul></div>
+  <div><h3>Что делать — по шагам</h3><ul class="todo"><li><label><input type="checkbox" data-k="s30"> Немедленно сменить пароль с другого устройства (телефон, другой ПК)</label></li><li><label><input type="checkbox" data-k="s31"> Включить двухфакторную аутентификацию (2FA) во всех важных аккаунтах</label></li><li><label><input type="checkbox" data-k="s32"> Проверить «активные сеансы» и завершить чужие</label></li><li><label><input type="checkbox" data-k="s33"> Сменить пароль почты — она обычно ключ ко всем остальным аккаунтам</label></li><li><label><input type="checkbox" data-k="s34"> Предупредить контакты: от твоего имени могут писать мошенники</label></li><li><label><input type="checkbox" data-k="s35"> Проверить почту на письма «смените пароль», которые ты не отправлял</label></li></ul></div>
+</div>
+<h3>Чего НЕ делать</h3>
+<ul class="dont"><li>Не использовать один пароль на всех сайтах</li><li>Не хранить пароли в заметках без шифрования (используй менеджер паролей)</li><li>Не игнорировать письма о чужих входах</li></ul>
+</article><article class="card" id="s4">
+<h2>🦠 Вирус или подозрительная программа</h2>
+<div class="cols">
+  <div><h3>Признаки</h3><ul class="signs"><li>Появилась реклама в браузере, изменилась стартовая страница</li><li>Неизвестные программы в автозагрузке, компьютер жужжит без причины</li><li>Антивирус ругается или молчит там, где раньше ругался</li></ul></div>
+  <div><h3>Что делать — по шагам</h3><ul class="todo"><li><label><input type="checkbox" data-k="s40"> Отключиться от интернета, если программа лезет в сеть</label></li><li><label><input type="checkbox" data-k="s41"> Запустить полную проверку антивирусом (обнови базы перед запуском)</label></li><li><label><input type="checkbox" data-k="s42"> Удалить подозрительные программы через «Установка и удаление программ»</label></li><li><label><input type="checkbox" data-k="s43"> Проверить автозагрузку (Диспетчер задач → Автозагрузка)</label></li><li><label><input type="checkbox" data-k="s44"> Если не удаляется — загрузиться в безопасном режиме и повторить проверку</label></li><li><label><input type="checkbox" data-k="s45"> Сменить пароли с чистого устройства</label></li></ul></div>
+</div>
+<h3>Чего НЕ делать</h3>
+<ul class="dont"><li>Не скачивать «кряки» и активаторы — там чаще всего и живут вирусы</li><li>Не запускать файл .exe из архива, если не помнишь, откуда он</li><li>Не отключать антивирус «на время»</li></ul>
+</article><article class="card" id="s5">
+<h2>📁 Утечка данных (пароли и документы утекли)</h2>
+<div class="cols">
+  <div><h3>Признаки</h3><ul class="signs"><li>Пришло письмо «ваш пароль найден в утечке»</li><li>На телефон приходят СМС и звонки, знающие твои данные</li><li>На сайтах, где был один пароль, аккаунты «взламывают» один за другим</li></ul></div>
+  <div><h3>Что делать — по шагам</h3><ul class="todo"><li><label><input type="checkbox" data-k="s50"> Проверить свою почту в сервисах проверки утечек (have i been pwned и аналоги)</label></li><li><label><input type="checkbox" data-k="s51"> Сменить пароль везде, где он повторялся — каждый аккаунт получает свой</label></li><li><label><input type="checkbox" data-k="s52"> Включить 2FA, а лучше — ключи или приложение-аутентификатор</label></li><li><label><input type="checkbox" data-k="s53"> Отозвать доступы приложений к аккаунтам (Google, VK: настройки → безопасность → приложения)</label></li><li><label><input type="checkbox" data-k="s54"> Заблокировать карту, если утекли её данные, и перевыпустить</label></li></ul></div>
+</div>
+<h3>Чего НЕ делать</h3>
+<ul class="dont"><li>Не отвечать на звонки и СМС «из банка», которые знаешь ты, а не они тебя</li><li>Не выкладывать скриншоты документов с видимыми номерами</li><li>Не паниковать и не удалять аккаунты на эмоции — сначала зафиксируй, что утекло</li></ul>
+</article><article class="card" id="s6">
+<h2>📞 Звонок «службы безопасности банка»</h2>
+<div class="cols">
+  <div><h3>Признаки</h3><ul class="signs"><li>Звонят «из банка», знают имя, говорят про «подозрительную операцию»</li><li>Просят код из СМС, «чтобы отменить перевод»</li><li>Просят установить программу удалённого доступа (AnyDesk, TeamViewer)</li><li>Просят перевести деньги на «безопасный счёт»</li></ul></div>
+  <div><h3>Что делать — по шагам</h3><ul class="todo"><li><label><input type="checkbox" data-k="s60"> Положить трубку. Сам позвонить в банк по номеру с обратной стороны карты</label></li><li><label><input type="checkbox" data-k="s61"> Включить антифрод-защиту (у большинства банков это бесплатно в приложении)</label></li><li><label><input type="checkbox" data-k="s62"> Если успел что-то сообщить — сразу заблокировать карту и сменить пароль онлайн-банка</label></li><li><label><input type="checkbox" data-k="s63"> Записать номер, с которого звонили, и время — понадобится для заявления</label></li><li><label><input type="checkbox" data-k="s64"> Если деньги ушли — заявление в банк и в полицию в тот же день</label></li></ul></div>
+</div>
+<h3>Чего НЕ делать</h3>
+<ul class="dont"><li>Никогда не называть коды из СМС — даже «сотруднику банка»</li><li>Не устанавливать программы по просьбе звонящего</li><li>Не верить, что «ошибка системы, переведите обратно» — банки так не делают</li></ul>
+</article>
+
+<footer>КиберЩит · учебный проект · работает офлайн · отметки хранятся только в вашем браузере</footer>
+</div>
+
+<script>
+(function(){
+  var KEY='kybershit_v1';
+  var state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+  function apply(){
+    document.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+      var k=cb.dataset.k;
+      if(state[k]) cb.checked=true;
+      cb.closest('label').classList.toggle('done',cb.checked);
+    });
+    document.querySelectorAll('.contacts input').forEach(function(inp){
+      if(state['c_'+inp.dataset.c]!==undefined) inp.value=state['c_'+inp.dataset.c];
+    });
+    var boxes=document.querySelectorAll('input[type=checkbox]');
+    var done=0; boxes.forEach(function(cb){ if(cb.checked) done++; });
+    var pct=boxes.length?Math.round(done/boxes.length*100):0;
+    document.getElementById('barFill').style.width=pct+'%';
+    document.getElementById('pct').textContent=pct+'% ('+done+' из '+boxes.length+')';
+  }
+  document.addEventListener('change',function(e){
+    if(e.target.type==='checkbox'){ state[e.target.dataset.k]=e.target.checked; save(); }
+    if(e.target.classList.contains('contacts')||e.target.closest('.contacts')){
+      state['c_'+e.target.dataset.c]=e.target.value; save();
+    }
+    apply();
+  });
+  document.addEventListener('input',function(e){
+    if(e.target.closest('.contacts')){ state['c_'+e.target.dataset.c]=e.target.value; save(); }
+  });
+  window.resetAll=function(){
+    if(!confirm('Сбросить все отметки и контакты?')) return;
+    state={}; save(); apply();
+  };
+  apply();
+})();
+</script>
+</body>
+</html>
